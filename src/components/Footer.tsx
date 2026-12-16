@@ -1,48 +1,38 @@
-import Link from 'next/link';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import Image from "next/image";
+import Link from "next/link";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { navigation, site } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="bg-background border-t">
-      <div className="mx-auto max-w-7xl px-6 py-12 md:flex md:items-center md:justify-between lg:px-8">
-        <div className="space-y-8 md:w-1/2">
-          <div>
-            <h2 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
-              Gilip Solutions
-            </h2>
-            <p className="mt-2 text-muted-foreground">
-              Innovative technology solutions for modern businesses
-            </p>
-          </div>
-          <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <MapPin className="h-5 w-5 text-blue-600" />
-              <span className="text-sm">Rayfield, Jos,  Plateau State</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Phone className="h-5 w-5 text-blue-600" />
-              <span className="text-sm">+234 (090) 523-90212</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Mail className="h-5 w-5 text-blue-600" />
-              <span className="text-sm">contact@gilipsolutions.com</span>
-            </div>
-          </div>
+    <footer className="border-t border-border bg-muted/40">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-3 lg:px-8">
+        <div className="space-y-4">
+          <Link href="/" className="inline-flex items-center gap-2.5">
+            <Image
+              src="/G.png"
+              alt=""
+              width={28}
+              height={28}
+              className="h-7 w-7 object-contain dark:invert"
+            />
+            <span className="text-lg font-semibold tracking-tight">
+              {site.name}
+            </span>
+          </Link>
+          <p className="max-w-sm text-sm leading-6 text-muted-foreground">
+            {site.description}
+          </p>
         </div>
-        
-        <div className="mt-8 md:mt-0">
-          <h3 className="text-sm font-semibold">Quick Links</h3>
+
+        <div>
+          <h2 className="text-sm font-semibold tracking-tight">Explore</h2>
           <ul className="mt-4 space-y-2">
-            {[
-              { name: 'About Us', href: '/about' },
-              { name: 'Products', href: '/products' },
-              { name: 'Contact', href: '/contact' },
-              { name: 'Privacy Policy', href: '/privacy' },
-            ].map((item) => (
+            {navigation.map((item) => (
               <li key={item.name}>
                 <Link
                   href={item.href}
-                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                  className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
                 >
                   {item.name}
                 </Link>
@@ -50,12 +40,48 @@ export default function Footer() {
             ))}
           </ul>
         </div>
+
+        <div>
+          <h2 className="text-sm font-semibold tracking-tight">Contact</h2>
+          <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
+            <li className="flex gap-3">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+              <span>
+                {site.address.line1}
+                <br />
+                {site.address.line2}
+                <br />
+                {site.address.country}
+              </span>
+            </li>
+            <li className="flex items-center gap-3">
+              <Phone className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+              <a
+                href={site.phoneHref}
+                className="transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+              >
+                {site.phone}
+              </a>
+            </li>
+            <li className="flex items-center gap-3">
+              <Mail className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+              <a
+                href={`mailto:${site.email}`}
+                className="transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+              >
+                {site.email}
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
-      <div className="border-t">
-        <div className="mx-auto max-w-7xl px-6 py-4 lg:px-8">
-          <p className="text-sm text-muted-foreground text-center">
-            © {new Date().getFullYear()} Gilip Solutions. All rights reserved.
+
+      <div className="border-t border-border">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-5 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between lg:px-8">
+          <p>
+            © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
+          <p>{site.hours}</p>
         </div>
       </div>
     </footer>

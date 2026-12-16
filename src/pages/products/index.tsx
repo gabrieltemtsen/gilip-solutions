@@ -1,48 +1,32 @@
-import Layout from '@/components/Layout';
-import ProductCard, { Product } from '@/components/ProductCard';
-
-const products: Product[] = [
-  {
-    id: '1',
-    name: 'Gilip Web solutions',
-    description: 'Hire our team of experts to build your custom web application.',
-    price: 500000,
-    image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4',
-  },
-  {
-    id: '2',
-    name: 'Virtual Internship',
-    description: 'Get access to our network of top tech talents for your next project.',
-    price: 50000,
-    image: 'https://images.unsplash.com/photo-1472220625704-91e1462799b2',
-  },
-  {
-    id: '3',
-    name: 'Attend Annual Event',
-    description: 'Join us at our annual conference for a chance to network and learn. get your tickets now.',
-    price: 10000,
-    image: 'https://images.unsplash.com/photo-1438557068880-c5f474830377',
-  },
-];
+import Layout from "@/components/Layout";
+import ProductCard from "@/components/ProductCard";
+import { services } from "@/lib/site";
 
 export default function Products() {
   return (
     <Layout>
-    <div className="py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Our Products</h1>
-          <p className="mt-6 text-lg leading-8 text-muted-foreground">
-            Discover our range of innovative solutions designed to transform your business
+      <div className="border-b border-border bg-brand-bg">
+        <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28 lg:px-8">
+          <p className="text-sm font-medium tracking-[0.18em] text-primary uppercase">
+            Services
+          </p>
+          <h1 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight sm:text-5xl">
+            Clear offerings. Honest pricing.
+          </h1>
+          <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+            Pick a starting point. Every engagement is scoped before work
+            begins — so you know what you’re buying.
           </p>
         </div>
-        <div className="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-12 sm:mt-20 lg:mx-0 lg:max-w-none lg:grid-cols-3">
-          {products.map((product) => (
+      </div>
+
+      <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:px-8">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
       </div>
-    </div>
     </Layout>
   );
 }
